@@ -44,7 +44,7 @@ class FinalConnectedDemoTest {
             waitFor("Demo tools")
             reset(scenario)
             waitFor("Hosting")
-            open("Hosting")
+            area(scenario, "Hosting", DemoScenario.OWNER)
             open("River Camp")
             open("Create lottery")
             compose.onNodeWithText("Lottery title").performTextInput("Final shared journey")
@@ -100,7 +100,7 @@ class FinalConnectedDemoTest {
                         .getOffers(draft.id)
                 }
             assertEquals(setOf("demo-river", "demo-cedar"), contributed.map { it.campsiteId }.toSet())
-            open("Hosting")
+            area(scenario, "Hosting", DemoScenario.OWNER)
             waitFor("Continue setup")
             open("Continue setup")
             open("Publish lottery")
@@ -119,7 +119,7 @@ class FinalConnectedDemoTest {
                     scenario,
                 ).store.advanceTo(checkNotNull(published.configuration).registrationOpensAt.plusSeconds(1))
             }
-            open("Camping")
+            area(scenario, "Camping", DemoScenario.ENTRANT)
             waitFor("Search campsites")
             compose.onNodeWithText("Search campsites").performTextReplacement("Cedar Ridge")
             compose.onNodeWithText("Search").performClick()
@@ -136,7 +136,7 @@ class FinalConnectedDemoTest {
                     scenario,
                 ).store.advanceTo(checkNotNull(published.configuration).registrationClosesAt.plusSeconds(1))
             }
-            open("Hosting")
+            area(scenario, "Hosting", DemoScenario.OWNER)
             waitFor("Run draw")
             open("Run draw")
             runBlocking {
@@ -144,7 +144,7 @@ class FinalConnectedDemoTest {
                     scenario,
                 ).store.advanceTo(checkNotNull(published.configuration).bookingOpensAt.plusSeconds(1))
             }
-            open("Camping")
+            area(scenario, "Camping", DemoScenario.ENTRANT)
             waitFor("Book your stay")
             open("Book your stay")
             compose.onNodeWithContentDescription("Choose Cedar Ridge").performScrollTo().performClick()
@@ -255,6 +255,20 @@ class FinalConnectedDemoTest {
         target: DemoScenario,
     ) {
         open("Demo tools")
+        area(scenario, label, target)
+    }
+
+    /** Switches the demo person and waits for the switch, since it finishes off the UI thread and the old
+     * screen can still show the label the next step taps.
+     * @param scenario This test's owned launcher Activity.
+     * @param label Existing area or person label.
+     * @param target Demo person the label selects.
+     */
+    private fun area(
+        scenario: ActivityScenario<OfflineDemoActivity>,
+        label: String,
+        target: DemoScenario,
+    ) {
         open(label)
         compose.waitUntil(15000) { runCatching { session(scenario).scenario == target }.getOrDefault(false) }
     }
