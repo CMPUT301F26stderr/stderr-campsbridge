@@ -46,8 +46,6 @@ bash ./gradlew :app:testDebugUnitTest :app:pureLogicCoverage
 
 The coverage gate requires 100% executable source-line/source-branch coverage for this helper. Lottery persistence, publication recovery and participant filtering remain separate responsibilities.
 
-## Android Studio and local example
+## Android Studio
 
 In Android Studio, open `LotteryWindowInputTest` and run it using the green gutter triangle. All supplied cases should pass. The full unit/coverage command above checks the complete measured suite. On Windows use `gradlew.bat`.
-
-Select the debug variant, run app and open **Demo tools → Task examples → H07**. Both production and this local example use the same function; no factory, Firebase or ADB setup is required. Try Valid, Registration reversed, Booking overlaps and Booking reversed. Compare the actual result with the expected result shown below the supplied instants. This view does not save or publish. Reset example restores the local records.

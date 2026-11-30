@@ -11,28 +11,29 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.test.platform.app.InstrumentationRegistry
-import io.github.CMPUT301F26stderr.campsbridge.demo.DemoPreviewData
-import io.github.CMPUT301F26stderr.campsbridge.demo.DemoRepositories
-import io.github.CMPUT301F26stderr.campsbridge.demo.DemoScenario
-import io.github.CMPUT301F26stderr.campsbridge.demo.data.DemoStore
-import io.github.CMPUT301F26stderr.campsbridge.demo.data.documents
 import io.github.CMPUT301F26stderr.campsbridge.di.AppRepositories
 import io.github.CMPUT301F26stderr.campsbridge.di.AppServices
 import io.github.CMPUT301F26stderr.campsbridge.di.adminBrowseViewModelFactory
 import io.github.CMPUT301F26stderr.campsbridge.domain.maintenance.Maintenance
+import io.github.CMPUT301F26stderr.campsbridge.domain.maintenance.PendingWork
+import io.github.CMPUT301F26stderr.campsbridge.domain.maintenance.WorkSession
 import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeAccountRepository
+import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeBookingRepository
 import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeCampsiteRepository
 import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeIdentityProvider
 import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeImageRepository
 import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeLocalAppPreferences
+import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeLotteryRepository
+import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeMessageRepository
+import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeModerationRepository
+import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeNotificationRepository
+import io.github.CMPUT301F26stderr.campsbridge.testsupport.fakes.FakeReviewRepository
 import io.github.CMPUT301F26stderr.campsbridge.ui.components.layout.AppScreen
 import io.github.CMPUT301F26stderr.campsbridge.ui.theme.CampsbridgeTheme
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
-import java.io.File
 import java.io.IOException
 
 /** The actual Browse route and production factory reach only the explicit recovery boundary. */
@@ -45,17 +46,17 @@ class AdminMaintenanceFlowTest {
         val photos = FakeImageRepository()
         val gate = CompletableDeferred<Unit>()
         val calls = mutableListOf<String>()
-        val data = DemoPreviewData(DemoScenario.ADMIN)
-        val local =
-            DemoRepositories(
-                DemoStore(data.documents()),
-                data,
-                File(InstrumentationRegistry.getInstrumentation().targetContext.cacheDir, "maintenance-flow"),
-            )
         val repositories =
-            object : AppRepositories by local {
+            object : AppRepositories {
                 override val campsites = FakeCampsiteRepository()
                 override val accounts = FakeAccountRepository()
+                override val lotteries = FakeLotteryRepository()
+                override val bookings = FakeBookingRepository()
+                override val notifications = FakeNotificationRepository()
+                override val messages = FakeMessageRepository()
+                override val moderation = FakeModerationRepository()
+                override val reviews = FakeReviewRepository()
+                override val pendingWork = IdlePendingWork
                 override val images = photos
                 override val maintenance =
                     Maintenance { actor ->
@@ -92,4 +93,18 @@ class AdminMaintenanceFlowTest {
             assertEquals(0, photos.replaceCalls + photos.deleteCalls)
         }
     }
+}
+
+/** Pending work that has nothing to do; this flow only exercises the explicit recovery boundary. */
+private object IdlePendingWork : PendingWork {
+    /**
+     * Returns at once.
+     * @param session Ignored.
+     * @param onFailure Never called.
+     */
+    override suspend fun run(
+        session: WorkSession,
+        onFailure: (Exception) -> Unit,
+    ) =
+        Unit
 }

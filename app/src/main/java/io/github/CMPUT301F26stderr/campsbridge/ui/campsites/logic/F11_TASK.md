@@ -12,8 +12,6 @@ For example, `Birch`, `aspen` and `Cedar` sort as `aspen`, `Birch`, `Cedar`. Two
 
 `campsiteListViewModelFactory` and `exploreViewModelFactory` supply `::sortCampsitesByName`. The helper lives beside campsite presentation rules and is shared with discovery. Controllers own source reads, filtering and missing-dependency feedback; the helper only orders supplied records.
 
-Debug's Demo tools > Task examples > H04 shows the same function with local records. Reset example restores the original fixtures.
-
 **When changing the helper**
 
 Read `CampsiteOrderingTest` and keep the signature stable. Limit ordering changes to `CampsiteOrdering.kt`; keep persistence, navigation and caller rules in their existing owners. Run the class from Android Studio, then the unit and coverage checks:

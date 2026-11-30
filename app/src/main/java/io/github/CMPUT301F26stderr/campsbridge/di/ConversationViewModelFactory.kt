@@ -12,7 +12,7 @@ import io.github.CMPUT301F26stderr.campsbridge.ui.messaging.ConversationContextR
 import io.github.CMPUT301F26stderr.campsbridge.ui.messaging.ConversationViewModel
 
 /** Binds one saved participant conversation to the host's existing repository contracts.
- * @param services Shared Firebase or local-demo dependency composition.
+ * @param services Shared application composition.
  * @param accountId Actual participant actor.
  * @param reservationId Original saved conversation identity.
  */

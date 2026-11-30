@@ -12,7 +12,7 @@ import io.github.CMPUT301F26stderr.campsbridge.ui.messaging.ConversationListView
 import io.github.CMPUT301F26stderr.campsbridge.ui.reservations.ReservationContext
 
 /** Supplies the participant conversation list from the host's booking and message repositories.
- * @param services Shared Firebase or offline-demo composition.
+ * @param services Shared application composition.
  * @param accountId Account viewing its own conversations.
  * @param context Entrant reservations or reservations at the owner's campsites.
  */

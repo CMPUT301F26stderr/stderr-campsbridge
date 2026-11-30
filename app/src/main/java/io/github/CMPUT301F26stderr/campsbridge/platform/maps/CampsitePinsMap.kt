@@ -44,8 +44,8 @@ data class MapPin(
     val location: Coordinates,
 )
 
-/** Host-owned offline multi-pin surface; ordinary hosts use the configured Maps SDK. */
-val LocalDemoPinsMap =
+/** Lets UI tests stand in for the Maps SDK, which doesn't render under test; null in the app. */
+val LocalPinsMapStandIn =
     staticCompositionLocalOf<
         (
             @Composable (
@@ -59,7 +59,7 @@ val LocalDemoPinsMap =
 
 /** Shows every pin, fits the camera around them and reports the chosen pin.
  * @param pins Markers to display.
- * @param selectedId Currently chosen pin, used by offline hosts to mark the choice.
+ * @param selectedId Currently chosen pin, for a stand-in to mark the choice.
  * @param onSelect Reports a tapped pin's identity.
  * @param description Accessibility description of the whole map.
  * @param missingKeyText Text shown when this build has no Maps key.
@@ -76,7 +76,7 @@ fun CampsitePinsMap(
     modifier: Modifier = Modifier,
     configured: Boolean = BuildConfig.MAPS_CONFIGURED,
 ) {
-    val local = LocalDemoPinsMap.current
+    val local = LocalPinsMapStandIn.current
     if (local != null) {
         local(pins, selectedId, onSelect, modifier)
         return

@@ -5,6 +5,7 @@
 package io.github.CMPUT301F26stderr.campsbridge.navigation
 
 import android.graphics.Bitmap
+import android.util.Log
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
@@ -410,7 +411,17 @@ fun AppNavigation(
     }
     LaunchedEffect(requestedDestination) {
         requestedDestination?.let { destination ->
-            controller.navigate(destination) { launchSingleTop = true }
+            // Opens on top of the start screen so each handoff lands the same way, even on a primary tab
+            // already in the stack, and Back still has somewhere to go. A route this account cannot open is
+            // ignored rather than crashing the app.
+            try {
+                controller.navigate(destination) {
+                    popUpTo(controller.graph.findStartDestination().id)
+                    launchSingleTop = true
+                }
+            } catch (unknown: IllegalArgumentException) {
+                Log.w("AppNavigation", "Ignored unknown destination $destination", unknown)
+            }
             onDestinationOpened()
         }
     }

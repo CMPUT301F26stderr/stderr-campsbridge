@@ -31,18 +31,7 @@ Use `AppScreen` for app bars, system/keyboard insets, gutters, optional bottom a
 
 `AppActionButton` blocks repeated taps while submitting. `AppTextField` handles labels, errors, and IME callbacks; callers supply validation. `LoadingContent`, `EmptyContent`, and `FailureContent` distinguish outcomes. `ConfirmationDialog` separates confirm, cancel, and dismissal. Compose ordinary Material components directly when a shared wrapper adds no useful behavior.
 
-The normal `debug` build opens `demo.OfflineDemoActivity`, which supplies local repositories to the real root, onboarding and profile controllers. Its **Demo tools** menu switches/reset scenarios and opens onboarding previews or the component gallery. `firebaseDebug` retains the Firebase launcher.
-
-The debug-only `demo.DemoActivity` gallery hosts two offline pages: **Controls** for input, choices, picker dialogs, actions and feedback; **Content** for feature cards, stay summaries, navigation, photos and calendar. Interactions modify local example state; they never construct repositories or write shared data. The gallery uses the shared credited scenery assets.
-
-After installing a debug APK, open the gallery with:
-
-```sh
-adb shell am start -n io.github.CMPUT301F26stderr.campsbridge/.demo.DemoActivity
-adb shell am start -S -n io.github.CMPUT301F26stderr.campsbridge/.demo.DemoActivity --ei page 1
-```
-
-`--ei section N` opens a zero-based section for visual review. The page tabs are also interactive. Themed previews are colocated with the gallery. This activity and its example state are absent from release builds.
+`debug` runs the same app as `release`, against Firebase. Built with `-PdemoRole`, it also signs in as that demo account and starts the agent the Final demo's harness drives it through (`app/src/debug/.../demo`).
 
 ## Shared component ownership
 

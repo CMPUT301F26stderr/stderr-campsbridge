@@ -2,7 +2,6 @@
     <string name="onboarding_purpose">Find your next campsite through a fair lottery.</string>
     <string name="onboarding_get_started">Get started</string>
     <string name="onboarding_guidelines">Guidelines</string>
-    <string name="onboarding_close">Close</string>
     <string name="onboarding_step">Step %1$d of %2$d</string>
     <string name="onboarding_intent_label">Starting intent</string>
     <string name="onboarding_intent_title">What brings you here?</string>

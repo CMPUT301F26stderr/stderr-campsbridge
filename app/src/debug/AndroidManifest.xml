@@ -1,19 +1,26 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- Plain HTTP is for the local Firebase emulators (-PfirebaseEmulatorHost). -->
     <application android:usesCleartextTraffic="true">
-        <provider android:name="com.google.firebase.provider.FirebaseInitProvider"
-            tools:node="remove" />
-        <activity android:name=".MainActivity" tools:node="remove" />
-        <activity android:name=".demo.OfflineDemoActivity" android:exported="true"
-            android:theme="@style/Theme.Campsbridge.Starting">
+        <!-- Starts the demo agent (demo/DemoAgent.kt) with the app process when built for a demo role. -->
+        <provider
+            android:name=".demo.DemoAgentStarter"
+            android:authorities="${applicationId}.demoagent"
+            android:exported="false" />
+        <!-- campsbridge-demo://open?route=... opens a screen (only in demo-role builds); one task keeps one screen. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="campsbridge-demo" android:host="open" />
             </intent-filter>
         </activity>
-        <activity android:name=".demo.DemoActivity" android:exported="true" />
-        <activity android:name=".demo.tasks.TaskExamplesActivity" android:exported="true" />
-        <activity android:name=".demo.OnboardingPreviewActivity" android:exported="true" />
+        <!-- Hosts onboarding for OnboardingRestorationTest, which recreates the activity. -->
+        <activity android:name=".testsupport.OnboardingTestActivity" android:exported="false" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.testfiles"

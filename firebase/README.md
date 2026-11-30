@@ -19,17 +19,17 @@ The functions validate the full stay, claim or release every night, and write th
 
 The container exposes domain repository interfaces, including messages and moderation, and account-scoped `PendingWork`. Ready foreground sessions observe participating lotteries and entrant/owner reservations, draw due lotteries, and resume their durable inbox jobs with bounded retries. Admin Browse's **Resume pending work** action separately authorizes global removal, draw, delivery and obsolete-image cleanup. Failed passes keep Retry available; completed steps remain saved. Inbox delivery creates Firestore receipts. Ready Android sessions publish system alerts when account settings and Android permission allow them. The scheduled `processPendingWork` function handles due draws and Inbox delivery without an open app. FCM delivery remains a separate integration.
 
-The `firebaseDebug` and `release` variants use the checked-in `app/google-services.json` for cloud resources. Anonymous Auth must be enabled in that project. The persistence repositories themselves still accept explicitly configured clients.
+The `debug` and `release` builds both use the checked-in `app/google-services.json` for cloud resources. Anonymous Auth must be enabled in that project. The persistence repositories themselves still accept explicitly configured clients.
 
-The normal `debug` launcher is an offline demo and does not connect to Firebase. Select `firebaseDebug` in Android Studio for backend work; no activity-launch commands are needed.
-
-For a Firebase debug APK connected entirely to the disposable `demo-stderr` emulators:
+For a debug APK connected entirely to the disposable `demo-stderr` emulators:
 
 ```bash
-bash ./gradlew :app:assembleFirebaseDebug -PfirebaseEmulatorHost=10.0.2.2
+./gradlew :app:assembleDebug -PfirebaseEmulatorHost=10.0.2.2
 ```
 
-Use a host reachable from the device. `AppContainerFactory` configures Auth, Firestore, Storage, and Functions together before use. Omitting the property selects cloud configuration in Firebase-enabled variants; use the same property for subsequent Firebase builds until returning to cloud. The property does not change the offline `debug` launcher. Startup establishes identity and reads a profile; it does not create sample accounts. Seed development accounts deliberately through emulator tooling when testing existing-user flows. Keep cloud deployment procedures in the team Wiki.
+On Windows, use `gradlew.bat`. Use a host reachable from the device. `AppContainerFactory` configures Auth, Firestore, Storage, and Functions together before use. Omitting the property selects cloud configuration; use the same property for later builds until returning to cloud. Startup establishes identity and reads a profile; it does not create sample accounts. Seed development accounts deliberately through emulator tooling when testing existing-user flows. Keep cloud deployment procedures in the team Wiki.
+
+Adding `-PdemoRole=owner -PdemoPassword=...` (owner, camperA, camperB or admin) makes a debug build sign in as that seeded demo account instead of anonymously, and starts the agent the Final demo's harness uses to drive the phone. The password isn't kept in the repository.
 
 The app can't grant the admin role; security rules only let accounts add the owner role themselves. To make someone an admin, have them open the Firebase build once so their account exists, then add `ADMIN` to `roles` in `accounts/{accountId}` in the Firebase console. The account ID is their anonymous Auth user ID. The Halfway seed already includes one admin, Taylor Brooks.
 

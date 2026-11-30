@@ -4,11 +4,15 @@
 
 package io.github.CMPUT301F26stderr.campsbridge
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
@@ -56,6 +60,9 @@ import kotlinx.coroutines.launch
 
 /** Android host; session rules and persistence operations belong to injected ViewModels. */
 class MainActivity : ComponentActivity() {
+    /** Route requested by a demo link, cleared once navigation has opened it. Null unless built for a demo role. */
+    private var demoRoute by mutableStateOf<String?>(null)
+
     /**
      * Retains the root model across recreation and hosts production navigation.
      * @param savedInstanceState Previously saved activity state.
@@ -76,6 +83,10 @@ class MainActivity : ComponentActivity() {
                 accountRemovalViewModelFactory(services),
             )[AccountRemovalViewModel::class.java]
         bindNotificationEntries(entries::accept)
+        if (BuildConfig.DEMO_EMAIL.isNotEmpty()) {
+            demoRoute = demoRouteOf(intent)
+            addOnNewIntentListener { incoming -> demoRouteOf(incoming)?.let { demoRoute = it } }
+        }
         lifecycleScope.launch {
             ForegroundWorkRunner(services.foregroundWork) { failure ->
                 Log.w("PendingWork", "Foreground persistence operation will retry", failure)
@@ -178,7 +189,21 @@ class MainActivity : ComponentActivity() {
                     ->
                     collaboratingOwnersViewModelFactory(services, actorId, id)
                 },
+                requestedDestination = demoRoute,
+                onDestinationOpened = { demoRoute = null },
             )
         }
     }
+
+    /**
+     * Reads the app route from a demo link such as `campsbridge-demo://open?route=entrant%2Finbox`.
+     * @param intent Launch or new intent to inspect.
+     * @return The route, or null when the intent is not a demo link.
+     */
+    private fun demoRouteOf(intent: Intent?): String? =
+        intent
+            ?.data
+            ?.takeIf { it.scheme == "campsbridge-demo" }
+            ?.getQueryParameter("route")
+            ?.takeIf { it.isNotBlank() }
 }
