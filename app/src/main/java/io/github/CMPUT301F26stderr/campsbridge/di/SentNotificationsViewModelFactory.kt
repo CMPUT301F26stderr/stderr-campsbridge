@@ -13,7 +13,7 @@ import io.github.CMPUT301F26stderr.campsbridge.ui.inbox.SentNotificationsViewMod
 import io.github.CMPUT301F26stderr.campsbridge.ui.messaging.ConversationContextResolver
 
 /** Supplies read-only sender history and actual relationship resolution from the host's repositories.
- * @param services Shared Firebase or offline-demo composition.
+ * @param services Shared application composition.
  * @param accountId Original actor whose sent events are observed.
  */
 fun sentNotificationsViewModelFactory(

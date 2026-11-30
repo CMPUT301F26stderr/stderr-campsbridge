@@ -11,7 +11,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.CMPUT301F26stderr.campsbridge.ui.lotteries.AnnouncementComposeViewModel
 
 /** Binds explicit owner composition to the host's existing persistence contracts.
- * @param services Shared Firebase or local-demo dependencies.
+ * @param services Shared application dependencies.
  * @param ownerId Original participating actor.
  * @param lotteryId Saved audience source.
  */

@@ -61,7 +61,7 @@ function compileFixture(fixture, actors, anchor) {
     put(key, { ownerId: actors[lottery.organizer], participantOwnerIds: participants.map(owner => actors[owner]).sort(),
       title: lottery.title, description: 'A whole campsite for a quiet break in the outdoors.',
       registrationOpensAt: at(ro), registrationClosesAt: at(rc), bookingOpensAt: at(bo), bookingClosesAt: at(bc),
-      winnerCount: lottery.winnerCount, waitlistCapacity: null, waitingCount: 0,
+      winnerCount: lottery.winnerCount, waitlistCapacity: null, waitingCount: drawn ? 0 : (lottery.entrants || []).length,
       createdAt: at(ro - 86400), publishedAt: at(ro - 3600), drawnAt: drawn ? at(rc) : null, cancellation: null, _revision: 0 });
     assert.ok(Array.isArray(lottery.offers) && lottery.offers.length, 'A lottery needs campsite offers');
     for (const offer of lottery.offers) {
@@ -72,6 +72,17 @@ function compileFixture(fixture, actors, anchor) {
       assert.ok(nights.length && new Set(nights).size === nights.length, 'Offer nights must be unique');
       for (const date of nights) assert.ok(documents.get(`campsites/${offer.campsiteId}/calendar/${date}`)?.isOffered, 'Lottery nights must be offered');
       put(`${key}/offers/${offer.campsiteId}`, { campsiteId: offer.campsiteId, nights: nights.sort() });
+    }
+    // Optional fixed draw seed: whoever draws (app or scheduled worker) reuses it, so the winner is predictable.
+    if (lottery.drawSeed != null) {
+      assert.ok(!drawn && /^-?\d+$/.test(String(lottery.drawSeed)), 'A draw seed needs an undrawn lottery and an integer');
+      roots.add(`_draws/${lottery.id}`);
+      put(`_draws/${lottery.id}`, { seed: String(lottery.drawSeed) });
+    }
+    // Optional people already waiting in an undrawn lottery, e.g. one the owner draws during the demo.
+    for (const name of lottery.entrants || []) {
+      assert.ok(!drawn && fixture.actors[name]?.roles.includes('ENTRANT'), 'Waiting entrants need an undrawn lottery');
+      put(`${key}/entries/${actors[name]}`, { accountId: actors[name], state: 'WAITING', joinedAt: at(ro), stateChangedAt: at(ro) });
     }
     for (const [name, state] of Object.entries(lottery.outcomes)) {
       assert.ok(fixture.actors[name]?.roles.includes('ENTRANT') && ['OFFERED', 'LOST'].includes(state), 'Invalid entrant outcome');

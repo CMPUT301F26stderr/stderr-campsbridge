@@ -10,6 +10,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.auth.FirebaseAuth
+import io.github.CMPUT301F26stderr.campsbridge.BuildConfig
 import io.github.CMPUT301F26stderr.campsbridge.data.firestore.FirebaseClients
 import io.github.CMPUT301F26stderr.campsbridge.platform.identity.FirebaseIdentityProvider
 import io.github.CMPUT301F26stderr.campsbridge.platform.notifications.AndroidNotificationPermission
@@ -96,7 +97,13 @@ class AppContainerFactory(
             ) { notificationText(context, it) }
         return AppServices(
             repositories,
-            FirebaseIdentityProvider(auth),
+            if (BuildConfig.DEMO_EMAIL.isEmpty()) {
+                FirebaseIdentityProvider(auth)
+            } else {
+                FirebaseIdentityProvider(auth) {
+                    it.signInWithEmailAndPassword(BuildConfig.DEMO_EMAIL, BuildConfig.DEMO_PASSWORD)
+                }
+            },
             DataStoreAppPreferences(store),
             clock,
             ForegroundSessionWork(repositories.pendingWork, alerts),

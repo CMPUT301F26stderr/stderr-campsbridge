@@ -8,8 +8,6 @@ Each user story maps to the Compose interaction tests that drive it through the 
 
 On Windows, use `gradlew.bat` in place of `./gradlew`.
 
-`FinalConnectedDemoTest` and `ConnectedOfflineDemoTest` also walk the main entrant, owner and admin journey end to end.
-
 ## Entrant: discovery and lotteries
 
 | Story | | Intent tests |
@@ -73,7 +71,7 @@ On Windows, use `gradlew.bat` in place of `./gradlew`.
 | --- | --- | --- |
 | US 02.04.01 | List a campsite in a lottery | [LotterySetupFlowTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/LotterySetupFlowTest.kt) |
 | US 02.04.02 | List several campsites in one lottery | [LotterySetupFlowTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/LotterySetupFlowTest.kt), [LotteryAllocationRenderingTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/LotteryAllocationRenderingTest.kt) |
-| US 02.02.02 | Share a lottery with other owners | [CollaboratingOwnersFlowTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/CollaboratingOwnersFlowTest.kt), [FinalConnectedDemoTest](java/io/github/CMPUT301F26stderr/campsbridge/demo/FinalConnectedDemoTest.kt) |
+| US 02.02.02 | Share a lottery with other owners | [CollaboratingOwnersFlowTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/CollaboratingOwnersFlowTest.kt) |
 | US 02.04.03 | Set the registration period | [LotterySetupFlowTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/LotterySetupFlowTest.kt) |
 | US 02.04.04 | Set the booking period | [LotterySetupFlowTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/LotterySetupFlowTest.kt) |
 | US 02.04.05 | Set the number of winners | [LotterySetupFlowTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/LotterySetupFlowTest.kt), [LotteryCapacityRenderingTest](java/io/github/CMPUT301F26stderr/campsbridge/ui/lotteries/LotteryCapacityRenderingTest.kt) |

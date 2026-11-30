@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DateRangePickerState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -213,6 +214,13 @@ private fun MaterialRangeCalendar(
             title = null,
             headline = null,
             showModeToggle = false,
+            // A chosen checkout can't be picked as an arrival, so Material marks it disabled and draws it faded,
+            // which reads as an unavailable day. Selected days look selected whether or not they're selectable.
+            colors =
+                DatePickerDefaults.colors(
+                    disabledSelectedDayContainerColor = MaterialTheme.colorScheme.primary,
+                    disabledSelectedDayContentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
         )
     }
 }
