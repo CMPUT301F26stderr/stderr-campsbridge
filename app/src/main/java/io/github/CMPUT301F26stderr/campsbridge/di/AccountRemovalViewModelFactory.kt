@@ -11,7 +11,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.CMPUT301F26stderr.campsbridge.ui.app.AccountRemovalViewModel
 
 /** Binds root cleanup to the original device identity and existing moderation operation.
- * @param services Shared Firebase or local-demo dependencies.
+ * @param services Shared application dependencies.
  */
 fun accountRemovalViewModelFactory(services: AppServices): ViewModelProvider.Factory =
     viewModelFactory {

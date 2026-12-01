@@ -14,9 +14,11 @@ import kotlinx.coroutines.tasks.await
 /**
  * Restores or establishes one anonymous SDK session; never creates an account document.
  * @param auth Auth client configured for the same project/environment as the repositories.
+ * @param signIn Starts a new session; demo builds pass a fixed email/password account instead.
  */
 class FirebaseIdentityProvider(
     private val auth: FirebaseAuth,
+    private val signIn: (FirebaseAuth) -> Task<AuthResult> = { it.signInAnonymously() },
 ) : IdentityProvider {
     private val mutex = Mutex()
     private var pending: Task<AuthResult>? = null
@@ -34,7 +36,7 @@ class FirebaseIdentityProvider(
                 if (existing != null && !existing.isComplete) {
                     existing
                 } else {
-                    auth.signInAnonymously().also { pending = it }
+                    signIn(auth).also { pending = it }
                 }
             }
         return checkNotNull(task.await().user) { "Identity result did not contain a user" }.uid

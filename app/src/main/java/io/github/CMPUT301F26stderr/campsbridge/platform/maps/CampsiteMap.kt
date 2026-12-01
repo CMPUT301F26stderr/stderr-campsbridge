@@ -1,5 +1,5 @@
 /*
- * Displays a saved location through the Maps SDK or an explicitly supplied offline demo surface.
+ * Displays a saved location through the Maps SDK.
  */
 
 package io.github.CMPUT301F26stderr.campsbridge.platform.maps
@@ -16,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -24,6 +23,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.maps.GoogleMapOptions
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.ComposeMapColorScheme
@@ -40,19 +40,8 @@ import io.github.CMPUT301F26stderr.campsbridge.domain.shared.Coordinates
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
 
-/** Host-owned offline surface; ordinary application hosts use the configured Maps SDK. */
-val LocalDemoMap =
-    staticCompositionLocalOf<
-        (
-            @Composable (
-                Coordinates?,
-                ((Coordinates) -> Unit)?,
-                Modifier,
-            ) -> Unit
-        )?,
-    > { null }
-
-/** Read-only stored-location map; SDK types and initialization stay in this platform adapter.
+/** Read-only stored-location map, drawn in lite mode: a fixed view of the pin that shows almost at once once its
+ * tiles are cached, without panning or zooming. SDK types and initialization stay in this platform adapter.
  * @param location Confirmed application coordinate to display.
  * @param modifier Caller layout.
  */
@@ -77,11 +66,6 @@ internal fun CampsiteMapSurface(
     modifier: Modifier = Modifier,
     configured: Boolean = BuildConfig.MAPS_CONFIGURED,
 ) {
-    val local = LocalDemoMap.current
-    if (local != null) {
-        local(location, onSelect, modifier)
-        return
-    }
     if (LocalInspectionMode.current) {
         MapPreview(modifier)
         return
@@ -110,7 +94,10 @@ internal fun CampsiteMapSurface(
                     zoomControlsEnabled = false,
                 ),
             onMapLoaded = { loaded = true },
-            onMapClick = onSelect?.let { select -> { point -> select(point.toCoordinates()) } },
+            // Lite mode draws the read-only map as one cached image; its empty click handler stops a tap from
+            // opening the Google Maps app. The picker stays a full map so its pin can be placed.
+            googleMapOptionsFactory = { GoogleMapOptions().liteMode(onSelect == null) },
+            onMapClick = onSelect?.let { select -> { point -> select(point.toCoordinates()) } } ?: {},
         ) {
             if (location != null) {
                 if (onSelect == null) {

@@ -1,5 +1,5 @@
 /*
- * Binds feedback to the same application repositories in Firebase and the local demo.
+ * Binds feedback to the shared application repositories.
  */
 
 package io.github.CMPUT301F26stderr.campsbridge.di
@@ -11,7 +11,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.CMPUT301F26stderr.campsbridge.domain.account.Role
 import io.github.CMPUT301F26stderr.campsbridge.ui.reviews.CampsiteReviewsViewModel
 
-/** Binds feedback to the same application repositories in Firebase and the local demo.
+/** Binds feedback to the shared application repositories.
  * @param services Current host's shared repository dependencies.
  * @param accountId Actual signed-in actor.
  * @param campsiteId Saved listing identity.

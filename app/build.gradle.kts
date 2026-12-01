@@ -39,13 +39,23 @@ android {
         manifestPlaceholders["mapsApiKey"] = mapsApiKey
         buildConfigField("boolean", "MAPS_CONFIGURED", mapsApiKey.isNotEmpty().toString())
 
+        // Only debug builds made for a demo role sign in with a fixed account; every other build stays anonymous.
+        buildConfigField("String", "DEMO_EMAIL", "\"\"")
+        buildConfigField("String", "DEMO_PASSWORD", "\"\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
-        create("firebaseDebug") {
-            initWith(getByName("debug"))
-            matchingFallbacks += "debug"
+        debug {
+            // -PdemoRole=owner -PdemoPassword=... signs this build in as that demo account and starts the demo
+            // agent (src/debug/.../demo). Without both, debug behaves like any other build.
+            val role = providers.gradleProperty("demoRole").orElse("").get()
+            val password = providers.gradleProperty("demoPassword").orElse("").get()
+            if (role.isNotEmpty() && password.isNotEmpty()) {
+                buildConfigField("String", "DEMO_EMAIL", groovy.json.JsonOutput.toJson("demo-$role@example.com"))
+                buildConfigField("String", "DEMO_PASSWORD", groovy.json.JsonOutput.toJson(password))
+            }
         }
         release {
             // Use the existing installation key for the trusted Halfway distribution.
@@ -176,7 +186,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    add("firebaseDebugImplementation", libs.androidx.compose.ui.tooling)
 }
 
 // Backend tests share compilation with local tests, but require their own emulator invocation.

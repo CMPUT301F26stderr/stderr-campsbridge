@@ -15,8 +15,8 @@ An Android campsite reservation app for CMPUT 301, built by a team of six. Entra
 
 Download current APKs from the [beta release](https://github.com/CMPUT301F26stderr/stderr-campsbridge/releases/tag/beta). The completed [Halfway walkthrough](https://cmput301f26stderr.github.io/stderr-campsbridge/archive/halfway-demo/) and [checkpoint APKs](https://github.com/CMPUT301F26stderr/stderr-campsbridge/releases/tag/halfway-demo) are archived.
 
-- [Offline debug demo](https://github.com/CMPUT301F26stderr/stderr-campsbridge/releases/download/beta/app-debug.apk): runs without Firebase setup.
-- [Firebase release demo](https://github.com/CMPUT301F26stderr/stderr-campsbridge/releases/download/beta/app-release.apk): connects to Firebase. See [Firebase setup](firebase/README.md).
+- [Release build](https://github.com/CMPUT301F26stderr/stderr-campsbridge/releases/download/beta/app-release.apk): the final app. It connects to Firebase; see [Firebase setup](firebase/README.md).
+- [Debug build](https://github.com/CMPUT301F26stderr/stderr-campsbridge/releases/download/beta/app-debug.apk): the same app with debugging enabled.
 
 Install the APK on your Android device. Both downloads work without signing in to GitHub.
 

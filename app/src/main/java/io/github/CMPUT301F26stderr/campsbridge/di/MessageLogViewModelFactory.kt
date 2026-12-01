@@ -11,7 +11,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.CMPUT301F26stderr.campsbridge.ui.administration.MessageLogViewModel
 
 /** Supplies existing message and descriptive context sources without participant operations.
- * @param services Current Firebase or shared local-demo repositories.
+ * @param services Shared application repositories.
  */
 fun messageLogViewModelFactory(services: AppServices): ViewModelProvider.Factory =
     viewModelFactory {

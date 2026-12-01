@@ -12,8 +12,6 @@ For example, `"  Alex  Chen  "` becomes `Valid("Alex  Chen")`, and whitespace al
 
 `onboardingViewModelFactory` and `profileViewModelFactory` pass `::parseDisplayName`. The ViewModels own field feedback, explicit saves and preservation of unrelated account data. An explicitly missing parser is supported in isolated tests and previews; production uses the completed helper.
 
-Debug's Demo tools > Task examples > H01 uses this same function with local records. Reset example restores its fixtures.
-
 **When changing the helper**
 
 Read `DisplayNameInputTest` and keep the signature and result types stable. Limit parser changes to `DisplayNameInput.kt`; editor orchestration and contact validation belong to their existing owners. Run the class from Android Studio, then the unit and coverage checks:

@@ -31,7 +31,7 @@ fi
 
 notes_file="$(mktemp)"
 trap 'rm -f -- "$notes_file"' EXIT
-printf 'Verified APKs from main commit %s.\n\napp-debug.apk runs the offline demo. app-release.apk connects to Firebase.\n\n[CI run](https://github.com/%s/actions/runs/%s).\n' \
+printf 'Verified APKs from main commit %s.\n\napp-release.apk is the final build. app-debug.apk is the same app with debugging enabled.\n\n[CI run](https://github.com/%s/actions/runs/%s).\n' \
     "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$notes_file"
 
 release_id="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \

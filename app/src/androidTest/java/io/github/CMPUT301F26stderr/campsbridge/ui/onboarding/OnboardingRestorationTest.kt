@@ -15,7 +15,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
-import io.github.CMPUT301F26stderr.campsbridge.demo.OnboardingPreviewActivity
+import io.github.CMPUT301F26stderr.campsbridge.testsupport.OnboardingTestActivity
 import org.junit.Rule
 import org.junit.Test
 
@@ -25,12 +25,8 @@ class OnboardingRestorationTest {
 
     /** Recreation retains draft values; Back returns to the chosen intent. */
     @Test fun recreationPreservesTheSameFlowDraft() {
-        val intent =
-            Intent(
-                ApplicationProvider.getApplicationContext(),
-                OnboardingPreviewActivity::class.java,
-            ).putExtra("interactive", true)
-        ActivityScenario.launch<OnboardingPreviewActivity>(intent).use { scenario ->
+        val intent = Intent(ApplicationProvider.getApplicationContext(), OnboardingTestActivity::class.java)
+        ActivityScenario.launch<OnboardingTestActivity>(intent).use { scenario ->
             compose.onNodeWithText("Get started").performClick()
             compose.onNodeWithText("Manage campsites").performClick()
             compose.onNodeWithText("Next").performClick()
