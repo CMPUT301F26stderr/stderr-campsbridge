@@ -19,7 +19,3 @@ Download current APKs from the [beta release](https://github.com/CMPUT301F26stde
 - [Debug build](https://github.com/CMPUT301F26stderr/stderr-campsbridge/releases/download/beta/app-debug.apk): the same app with debugging enabled.
 
 Install the APK on your Android device. Both downloads work without signing in to GitHub.
-
-The intent tests in `app/src/androidTest` drive the real screens on a device or emulator, covering every finished user story area: joining and drawing lotteries, booking, reservations, messaging, reviews, campsite setup, profiles and administration. Local unit tests in `app/src/test` cover the model and ViewModel classes, and Firebase emulator tests cover queries, transactions and access rules. See [Testing and demo](https://github.com/CMPUT301F26stderr/stderr-campsbridge/wiki/Testing-and-Demo) for the commands.
-
-Read [Team contributing](https://github.com/CMPUT301F26stderr/stderr-campsbridge/wiki/Team-Contributing) before contributing. This project uses the [GNU GPL v3 license](LICENSE).
